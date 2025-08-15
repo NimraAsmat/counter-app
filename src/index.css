@@ -1,0 +1,418 @@
+/* =========================================================
+   Global Styles & Variables
+========================================================= */
+:root {
+  --navy: #0d4a90;
+  --navy-hover: #0056b3;
+  --white: #ffffff;
+  --light-blue: #00d4ff;
+  --toast-blue: #4cafef;
+  --border-radius: 8px;
+  --transition: all 0.3s ease-in-out;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: url("background.png") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* =========================================================
+   Welcome Screen
+========================================================= */
+.welcome-screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, var(--navy), var(--light-blue));
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(17, 53, 92, 0.7),
+              0 0 40px rgba(0, 212, 255, 0.7);
+  animation: fadeIn 1s ease-out forwards, glow 2s infinite alternate;
+  height: 200px;
+  width: 700px;
+  position: relative;
+  overflow: hidden;
+}
+
+.welcome-screen::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(0, 212, 255, 0.3), transparent 70%);
+  animation: bgGlow 3s infinite alternate;
+  z-index: 0;
+  border-radius: 20px;
+}
+
+.welcome-screen > * {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-title {
+  font-size: 30px;
+  font-weight: bold;
+  color: var(--white);
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.namal-text {
+  color: navy;
+  font-weight: bold;
+}
+
+/* Start Button */
+.start-btn {
+  padding: 12px 25px;
+  font-size: 18px;
+  font-weight: 600;
+  background-color: var(--navy);
+  border: none;
+  border-radius: var(--border-radius);
+  color: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.start-btn:hover {
+  background-color: var(--navy-hover);
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+}
+
+/* =========================================================
+   App Container
+========================================================= */
+.app-container {
+  text-align: center;
+  background: linear-gradient(45deg, var(--navy), var(--light-blue));
+  padding: 20px;
+  border-radius: 50px;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: popIn 0.8s ease-out forwards, appGlow 2s infinite alternate;
+  transition: box-shadow 0.4s ease, transform 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(17, 53, 92, 0.7),
+              0 0 40px rgba(0, 212, 255, 0.7);
+}
+
+.app-container::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(0, 212, 255, 0.2), transparent 70%);
+  animation: appBgGlow 3s infinite alternate;
+  z-index: 0;
+  border-radius: 50px;
+}
+
+.app-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.app-container:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 40px rgba(17, 53, 92, 1),
+              0 0 80px rgba(0, 212, 255, 1);
+}
+
+h1 {
+  color: var(--white);
+}
+
+.counter-container h2 {
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+   Buttons
+========================================================= */
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.btn {
+  padding: 12px 25px;
+  font-size: 18px;
+  border-radius: var(--border-radius);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  background-color: var(--navy);
+  color: var(--white);
+}
+
+.btn:hover {
+  background-color: var(--navy-hover);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+  transform: scale(1.05);
+}
+
+/* =========================================================
+   Step Input
+========================================================= */
+.step-input-container {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.step-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--white);
+  margin-right: 10px;
+}
+
+.step-input {
+  width: 80px;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  text-align: center;
+  outline: none;
+  transition: var(--transition);
+}
+
+.step-input:focus {
+  border: 1px solid #4caf50;
+}
+
+/* =========================================================
+   Toast Notification (Always Above)
+========================================================= */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--toast-blue);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: var(--border-radius);
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: slideDown 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+  z-index: 99999;
+}
+
+@keyframes slideDown {
+  from {
+    transform: translate(-50%, -100%);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   Milestone History + Clear History Button
+========================================================= */
+.history-screen ul {
+  list-style: none;
+  padding: 0;
+}
+
+.history-screen li {
+  background: linear-gradient(45deg, var(--navy), var(--light-blue));
+  color: white;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 6px;
+}
+
+.history-container {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 50px;
+  background: linear-gradient(45deg, var(--navy), var(--light-blue));
+  scrollbar-width: thin;
+  scrollbar-color: var(--navy) #e0e0e0;
+}
+
+.history-container::-webkit-scrollbar {
+  width: 8px;
+}
+.history-container::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 6px;
+}
+.history-container::-webkit-scrollbar-thumb {
+  background: var(--navy);
+  border-radius: 6px;
+}
+.history-container::-webkit-scrollbar-thumb:hover {
+  background: var(--navy-hover);
+}
+
+/* Milestone Button */
+.milestone-btn {
+  background-color: var(--navy);
+  color: var(--white);
+  border: none;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+  letter-spacing: 0.5px;
+  margin-top: 20px;
+}
+
+.milestone-btn:hover {
+  background-color: var(--navy-hover);
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.milestone-btn:active {
+  transform: translateY(0px) scale(0.98);
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.milestone-btn i {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+/* Back Button */
+.back-btn {
+  background-color: var(--navy);
+  color: var(--white);
+  border: none;
+  margin-top: 15px;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-btn:hover {
+  background-color: var(--navy-hover);
+  box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.back-btn:active {
+  transform: translateY(0px) scale(0.98);
+  box-shadow: 0px 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Clear History Button */
+.clear-btn {
+  background: linear-gradient(45deg, #ff5f5f, #d9534f);
+  color: var(--white);
+  border: none;
+  padding: 12px 20px;
+  font-size: 12px;
+  margin-left: 100px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0px 4px 15px rgba(255, 95, 95, 0.4);
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.5px;
+}
+
+.clear-btn:hover {
+  background: linear-gradient(45deg, #ff3b3b, #c9302c);
+  box-shadow: 0px 6px 20px rgba(255, 59, 59, 0.5);
+  transform: translateY(-3px) scale(1.03);
+}
+
+.clear-btn:active {
+  transform: translateY(0px) scale(0.98);
+  box-shadow: 0px 3px 10px rgba(255, 59, 59, 0.4);
+}
+
+.clear-btn i {
+  margin-right: 8px;
+  font-size: 16px;
+}
+
+/* =========================================================
+   Animations
+========================================================= */
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(17, 53, 92, 0.7),
+                        0 0 40px rgba(0, 212, 255, 0.7); }
+  50% { box-shadow: 0 0 30px rgba(17, 53, 92, 1),
+                     0 0 60px rgba(0, 212, 255, 1); }
+}
+
+@keyframes bgGlow {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes appGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(17, 53, 92, 0.7),
+                        0 0 40px rgba(0, 212, 255, 0.7); }
+  50% { box-shadow: 0 0 30px rgba(17, 53, 92, 1),
+                     0 0 60px rgba(0, 212, 255, 1); }
+}
+
+@keyframes appBgGlow {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(-20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0px); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(100px); }
+}
+
